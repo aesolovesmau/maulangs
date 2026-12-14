@@ -1,19 +1,18 @@
+/*
+MADE BY AESO, FOR THE LOVE OF MAU, THE CAT
+#   THE   # PROGRAM
+##       ## ING LAN
+###     ### GUAGE!!
+####   #### ### # #
+## ## ## ## # # # #
+## ##### ## ### # #
+########### # # ###
+*/
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
-/*
-     T   O   D   O :
-    ___ ___ __  ___
-     |  | | | \ | |
-     |  | | | | | | O
-     |  |_| |_/ |_| O
-     1: Finish eq boilerplate function near 105
-     2: Finish all mau (especcially code do ... end that allows transpiled comments and direct C)
-     3: Debug
-     4: Touch grass
-     */
 typedef struct{
     char *data;
    size_t length;
@@ -179,12 +178,23 @@ int main(int argc, char *argv[]) {
             fputs(";\n", out);
         } else if(strncmp(&line[sidx], "if", 2) == 0) {
             fputs("\tif (", out);
-            for(int i = sidx + 3;line[i] != '\0' && line[i] != '~' && line[i] != ')' && line[i] != '\n';i++) {
+            for(int i = sidx + 3;line[i] != '\0' && line[i] != '~' && line[i] != '\n';i++) {
                 fputc(line[i],out);
             }
             fputs(") {\n", out);
         } else if(strncmp(&line[sidx], "loop", 4) == 0) {
             fputs("\twhile (1) {\n", out);
+        } else if(strncmp(&line[sidx], "pin", 3) == 0) {
+        	for(int i = sidx + 4;line[i] != '\0' && line[i] != '~' && line[i] != '\n';i++) {
+        		fputc(line[i],out);
+        	}
+        	fputc(';',out);
+        } else if(strncmp(&line[sidx], "go", 2) == 0) {
+        	fputs("goto", out);
+        	for(int i = sidx + 3;line[i] != '\0' && line[i] != '~' && line[i] != '\n';i++) {
+        		fputc(line[i],out);
+        	}
+        	fputc(';',out);
         } else if(strncmp(&line[sidx], "end", 3) == 0) {
             fputs("\t}\n", out);
         }
@@ -193,3 +203,4 @@ int main(int argc, char *argv[]) {
     fclose(src); fclose(out);
     return 0;
 }
+
