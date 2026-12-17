@@ -43,32 +43,31 @@ char *slice(char *source, int index, int size) {
 }
 
 int main(int argc, char *argv[]) {
+	int strip = 0;
     if (argc < 2) {
         printf("Usage: 'mau <file>', see -h for more!");
         return 1;
     } else if (strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0) {
-        printf("Mau transpiler help;\nUsage: 'maulua <file>'\n\nFlags:\n-h --help   prints this message\n\nGood luck!");
+        printf("Mau transpiler help;\nUsage: 'mau <file>'\n\nFlags:\n-h --help   prints this message\n-s --strip   strips the output file, but makes variables and more unavailable\n\nGood luck!");
         return 0;
+    } else if (strcmp(argv[1], "-s") == 0 || strcmp(argv[1], "--help") == 0) {
+    	strip = 1;
     }
-
     FILE *src = NULL;
     FILE *out = NULL;
-    
-    src = fopen(argv[1],"r");
-
+    src = fopen(argv[1 + strip],"r");
     if(!src) {
         printf("Error opening file, maybe it doesnt exist?");
         return 1;
     }
-
     if (argc >= 3) {
         out = fopen(argv[2], "w");
     } else {
         out = fopen("out.c", "w");
     }
     if (!out) { printf("Error creating output file!\n(I HAVE NO IDEA HOW THIS HAPPENED)"); fclose(src); return 1; }
-
     char line[256];
+    if (!strip) {
     fputs(
         "#include <stdio.h>\n"
         "#include <stdint.h>\n"
@@ -110,10 +109,13 @@ int main(int argc, char *argv[]) {
         "    }\n"
         "    return 0;\n"
         "}\n\n"
-
         "int main(void) {\n",
-        out
-    );
+        out );
+    } else {
+    	fputs(
+    	"int main(void) {"
+    	, out);
+    }
     int sidx; //start index
     while (fgets(line, sizeof(line), src) != NULL) {
         for(sidx = 0; sidx < (int)sizeof(line) && line[sidx] != '~';sidx++) {
@@ -203,4 +205,3 @@ int main(int argc, char *argv[]) {
     fclose(src); fclose(out);
     return 0;
 }
-
